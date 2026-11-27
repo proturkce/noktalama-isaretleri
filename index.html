@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bilge Baykuş ile Noktalama Macerası (8. Sınıf - 20 Soru)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --surface-soft: #f8fafc;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --primary: #6366f1;
+      --primary-light: #eef2ff;
+      --secondary: #f59e0b;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --border-soft: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-white);
+      color: var(--text-dark);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(99, 102, 241, 0.07) 0%, transparent 28%),
+        radial-gradient(circle at 92% 15%, rgba(245, 158, 11, 0.08) 0%, transparent 25%),
+        radial-gradient(circle at 85% 88%, rgba(16, 185, 129, 0.07) 0%, transparent 28%);
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 840px;
+      background: #ffffff;
+      border: 2px solid var(--border-soft);
+      border-radius: 26px;
+      box-shadow: 0 18px 40px -15px rgba(15, 23, 42, 0.1);
+      padding: 20px 24px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Üst Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .badge-grade {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .brand h1 {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .icon-btn.muted {
+      color: var(--text-muted);
+      background: #f1f5f9;
+    }
+
+    /* Ekranlar */
+    .screen { display: none; }
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      animation: fadeIn 0.28s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* İlerleme Çubuğu & Seri */
+    .progress-section {
+      margin: 12px 0 10px;
+      flex-shrink: 0;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .streak-pill {
+      background: #fff7ed;
+      color: #ea580c;
+      border: 1.5px solid #fed7aa;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.25s ease;
+    }
+
+    .streak-pill.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6366f1, #ec4899, #f59e0b);
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Baykuş Maskot ve Konuşma Balonu */
+    .mascot-stage {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+      border: 2px solid #e0e7ff;
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .owl-wrapper {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #owl-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    @keyframes owlFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes owlHappyJump {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      25% { transform: translateY(-10px) rotate(-5deg) scale(1.06); }
+      50% { transform: translateY(0) rotate(5deg) scale(1.03); }
+      75% { transform: translateY(-6px) rotate(-3deg) scale(1.05); }
+    }
+
+    @keyframes owlSadShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-5px) rotate(-4deg); }
+      40% { transform: translateX(5px) rotate(4deg); }
+      60% { transform: translateX(-4px) rotate(-2deg); }
+      80% { transform: translateX(4px) rotate(2deg); }
+    }
+
+    .owl-idle { animation: owlFloat 3s ease-in-out infinite; }
+    .owl-happy { animation: owlHappyJump 0.75s ease; }
+    .owl-sad { animation: owlSadShake 0.6s ease; }
+
+    .speech-bubble {
+      background: #ffffff;
+      border: 2px solid #c7d2fe;
+      border-radius: 15px;
+      padding: 9px 13px;
+      position: relative;
+      flex: 1;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.06);
+      transition: all 0.25s ease;
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%) rotate(45deg);
+      width: 12px;
+      height: 12px;
+      background: #ffffff;
+      border-left: 2px solid #c7d2fe;
+      border-bottom: 2px solid #c7d2fe;
+    }
+
+    .speech-bubble.correct-bubble {
+      border-color: #6ee7b7;
+      background: var(--success-bg);
+    }
+    .speech-bubble.correct-bubble::before {
+      background: var(--success-bg);
+      border-color: #6ee7b7;
+    }
+
+    .speech-bubble.wrong-bubble {
+      border-color: #fca5a5;
+      background: var(--danger-bg);
+    }
+    .speech-bubble.wrong-bubble::before {
+      background: var(--danger-bg);
+      border-color: #fca5a5;
+    }
+
+    .speech-title {
+      font-weight: 900;
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+      color: var(--primary);
+    }
+    .correct-bubble .speech-title { color: #047857; }
+    .wrong-bubble .speech-title { color: #b91c1c; }
+
+    .speech-text {
+      font-size: 0.88rem;
+      line-height: 1.38;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    /* Soru Kartı */
+    .question-card {
+      background: #ffffff;
+      border: 2px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 10px;
+    }
+
+    .question-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .question-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .question-tag.part2 {
+      background: #e0e7ff;
+      color: #4338ca;
+    }
+
+    .question-prompt {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .question-sentence {
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.5;
+      color: #0f172a;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border-left: 5px solid var(--primary);
+    }
+
+    .blank-mark {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #4338ca;
+      padding: 0 7px;
+      border-radius: 7px;
+      font-weight: 900;
+      border: 2px dashed #6366f1;
+      margin: 0 2px;
+    }
+
+    .target-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fef08a;
+      color: #b45309;
+      padding: 0 8px;
+      border-radius: 7px;
+      font-weight: 900;
+      border: 2px solid #f59e0b;
+      margin: 0 2px;
+      font-size: 1.12em;
+      line-height: 1.2;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25);
+    }
+
+    /* Seçenekler */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .option-btn {
+      background: #ffffff;
+      border: 2px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 11px 13px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+      line-height: 1.3;
+      font-weight: 800;
+      color: var(--text-dark);
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(99, 102, 241, 0.12);
+    }
+
+    .option-btn[data-index="0"]:hover:not(:disabled) { border-color: #6366f1; background: #eef2ff; }
+    .option-btn[data-index="1"]:hover:not(:disabled) { border-color: #ec4899; background: #fdf2f8; }
+    .option-btn[data-index="2"]:hover:not(:disabled) { border-color: #f59e0b; background: #fffbeb; }
+    .option-btn[data-index="3"]:hover:not(:disabled) { border-color: #06b6d4; background: #ecfeff; }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+      color: white;
+    }
+
+    .option-btn[data-index="0"] .option-letter { background: #6366f1; }
+    .option-btn[data-index="1"] .option-letter { background: #ec4899; }
+    .option-btn[data-index="2"] .option-letter { background: #f59e0b; }
+    .option-btn[data-index="3"] .option-letter { background: #06b6d4; }
+
+    .option-btn.correct {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: #065f46;
+    }
+    .option-btn.correct .option-letter { background: var(--success); }
+
+    .option-btn.wrong {
+      background: var(--danger-bg) !important;
+      border-color: var(--danger) !important;
+      color: #991b1b;
+    }
+    .option-btn.wrong .option-letter { background: var(--danger); }
+
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.9;
+    }
+
+    /* Sabit Alt Geçiş Alanı (Kaydırma ve zıplamayı önler) */
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: auto;
+      padding-top: 6px;
+      min-height: 50px;
+      position: sticky;
+      bottom: 4px;
+      z-index: 20;
+    }
+
+    .wait-hint {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #f8fafc;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--border-soft);
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 24px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.55);
+      transition: all 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -6px rgba(79, 70, 229, 0.65);
+    }
+
+    .secondary-btn {
+      background: #ffffff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 11px 20px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .secondary-btn:hover {
+      background: var(--primary-light);
+    }
+
+    /* Giriş & Sonuç Ekranları */
+    .start-hero {
+      text-align: center;
+      padding: 16px 8px;
+      margin: auto 0;
+    }
+
+    .start-hero h2 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 10px 0 8px;
+    }
+
+    .start-hero p {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 20px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .punctuation-pills {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .p-pill {
+      padding: 8px 15px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .p-pill.colon { background: #eef2ff; color: #4338ca; border: 2px solid #c7d2fe; }
+    .p-pill.comma { background: #ecfdf5; color: #047857; border: 2px solid #a7f3d0; }
+    .p-pill.semicolon { background: #fffbeb; color: #b45309; border: 2px solid #fde68a; }
+
+    .result-box {
+      text-align: center;
+      padding: 12px 6px;
+      margin: auto 0;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 12px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      color: white;
+      box-shadow: 0 12px 28px rgba(99, 102, 241, 0.3);
+    }
+
+    .score-circle .big { font-size: 1.95rem; font-weight: 900; line-height: 1; }
+    .score-circle .small { font-size: 0.84rem; font-weight: 700; opacity: 0.9; margin-top: 2px; }
+
+    .result-stats {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0 20px;
+    }
+
+    .stat-chip {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Kural Kartı Modalı */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 22px;
+      max-width: 600px;
+      width: 100%;
+      padding: 20px;
+      max-height: 85dvh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .rule-item {
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border: 2px solid;
+    }
+
+    .rule-item h4 { font-size: 1rem; margin-bottom: 5px; font-weight: 900; }
+    .rule-item ul { padding-left: 18px; font-size: 0.88rem; line-height: 1.45; font-weight: 600; }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* MOBİL EKRANLARDA SIFIR KAYDIRMA İÇİN KOMPAKT TASARIM */
+    @media (max-width: 680px) {
+      body {
+        padding: 6px;
+        justify-content: flex-start;
+      }
+
+      .app-container {
+        padding: 10px 12px;
+        border-radius: 18px;
+        min-height: calc(100dvh - 12px);
+      }
+
+      .top-bar {
+        padding-bottom: 8px;
+      }
+
+      .badge-grade {
+        font-size: 0.68rem;
+        padding: 3px 7px;
+      }
+
+      .brand h1 {
+        font-size: 0.98rem;
+      }
+
+      .icon-btn {
+        padding: 5px 8px;
+        font-size: 0.76rem;
+        border-radius: 10px;
+      }
+
+      .progress-section {
+        margin: 8px 0 7px;
+      }
+
+      .progress-meta {
+        font-size: 0.78rem;
+        margin-bottom: 4px;
+      }
+
+      .progress-track {
+        height: 8px;
+      }
+
+      /* Baykuş ve balon mobilde de YAN YANA kalır, yer kaplamaz */
+      .mascot-stage {
+        padding: 7px 10px;
+        gap: 10px;
+        margin-bottom: 8px;
+        border-radius: 14px;
+      }
+
+      .owl-wrapper {
+        width: 54px;
+        height: 54px;
+      }
+
+      .speech-bubble {
+        padding: 6px 10px;
+        border-radius: 12px;
+      }
+
+      .speech-title {
+        font-size: 0.8rem;
+        margin-bottom: 1px;
+      }
+
+      .speech-text {
+        font-size: 0.78rem;
+        line-height: 1.3;
+      }
+
+      .question-card {
+        padding: 10px 11px;
+        border-radius: 16px;
+        margin-bottom: 8px;
+      }
+
+      .question-header-row {
+        margin-bottom: 4px;
+      }
+
+      .question-tag {
+        font-size: 0.68rem;
+        padding: 2px 8px;
+      }
+
+      .question-prompt {
+        font-size: 0.82rem;
+        margin-bottom: 6px;
+      }
+
+      .question-sentence {
+        font-size: 0.98rem;
+        line-height: 1.42;
+        padding: 9px 11px;
+        border-left-width: 4px;
+        border-radius: 11px;
+      }
+
+      .options-grid {
+        gap: 7px;
+        margin-top: 9px;
+      }
+
+      /* 1. Bölüm kısa şıklar mobilde 2x2 kalsın */
+      .options-grid.part1-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      /* 2. Bölüm uzun görev cümleleri mobilde 1 sütun ama çok kompakt */
+      .options-grid.part2-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .option-btn {
+        padding: 8px 10px;
+        border-radius: 12px;
+        font-size: 0.82rem;
+        gap: 8px;
+      }
+
+      .option-letter {
+        width: 25px;
+        height: 25px;
+        font-size: 0.78rem;
+        border-radius: 7px;
+      }
+
+      .action-row {
+        min-height: 44px;
+        padding-top: 4px;
+      }
+
+      .primary-btn {
+        width: 100%;
+        padding: 11px 16px;
+        font-size: 0.95rem;
+        border-radius: 13px;
+      }
+
+      .wait-hint {
+        width: 100%;
+        text-align: center;
+        font-size: 0.78rem;
+        padding: 7px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-container">
+    <!-- Üst Menü -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="badge-grade">8. SINIF</span>
+        <h1>Noktalama Macerası</h1>
+      </div>
+      <div class="controls">
+        <button class="icon-btn" id="rules-btn" title="Kısa Kuralları Gör">
+          📖 Kurallar
+        </button>
+        <button class="icon-btn" id="sound-toggle" title="Müziği ve Sesleri Aç/Kapat">
+          🔊 Açık
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. GİRİŞ EKRANI -->
+    <section id="start-screen" class="screen active">
+      <div class="start-hero">
+        <div style="width: 105px; height: 105px; margin: 0 auto;" id="start-owl-holder"></div>
+        <h2>20 Soruluk Noktalama Maratonu</h2>
+        <p>
+          Süre baskısı yok! İlk <strong>10 soruda</strong> boşluğa uygun noktalama işaretini,
+          sonraki <strong>10 soruda</strong> ise sarı kutudaki işaretin <strong>görevini</strong> bulacaksın.
+        </p>
+
+        <div class="punctuation-pills">
+          <div class="p-pill colon"><strong>(:)</strong> İki Nokta</div>
+          <div class="p-pill comma"><strong>(,)</strong> Virgül</div>
+          <div class="p-pill semicolon"><strong>(;)</strong> Noktalı Virgül</div>
+        </div>
+
+        <button class="primary-btn" id="start-btn" style="max-width: 320px; margin: 0 auto; font-size: 1.08rem; padding: 14px 28px;">
+          🚀 Etkinliğe Başla
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. OYUN / SORU EKRANI -->
+    <section id="quiz-screen" class="screen">
+      <div class="progress-section">
+        <div class="progress-meta">
+          <span id="progress-label">Soru 1 / 20</span>
+          <span id="streak-badge" class="streak-pill">🔥 0'lı Seri</span>
+          <span id="score-label">Doğru: 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Baykuş ve Konuşma Balonu -->
+      <div class="mascot-stage">
+        <div class="owl-wrapper" id="quiz-owl-holder"></div>
+        <div class="speech-bubble" id="speech-bubble">
+          <div class="speech-title" id="speech-title">Bilge Baykuş:</div>
+          <div class="speech-text" id="speech-text">
+            Cümleyi dikkatlice oku, doğru seçeneği işaretle!
+          </div>
+        </div>
+      </div>
+
+      <!-- Soru ve Seçenekler -->
+      <div class="question-card">
+        <div class="question-header-row">
+          <span class="question-tag" id="question-topic">Konu</span>
+        </div>
+        <div class="question-prompt" id="question-prompt"></div>
+        <div class="question-sentence" id="question-sentence"></div>
+        <div class="options-grid" id="options-container"></div>
+      </div>
+
+      <!-- Alt Geçiş Alanı -->
+      <div class="action-row">
+        <div class="wait-hint" id="wait-hint">👆 Cevaplamak için şıklardan birine dokun</div>
+        <button class="primary-btn" id="next-btn" style="display: none;">
+          Sonraki Soru ➜
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. SONUÇ EKRANI -->
+    <section id="result-screen" class="screen">
+      <div class="result-box">
+        <div style="width: 96px; height: 96px; margin: 0 auto;" id="result-owl-holder"></div>
+        <h2 id="result-title" style="font-size: 1.55rem; font-weight: 900; margin-top: 6px;">Harika Tamamladın!</h2>
+        <p id="result-subtitle" style="color: var(--text-muted); font-weight: 700; margin-top: 4px; font-size: 0.94rem;"></p>
+
+        <div class="score-circle">
+          <span class="big" id="final-score">0/20</span>
+          <span class="small">Başarı</span>
+        </div>
+
+        <div class="result-stats">
+          <div class="stat-chip" style="color: #047857; background: #ecfdf5; border-color: #a7f3d0;">
+            ✅ Doğru: <span id="stat-correct">0</span>
+          </div>
+          <div class="stat-chip" style="color: #b91c1c; background: #fef2f2; border-color: #fca5a5;">
+            ❌ Yanlış: <span id="stat-wrong">0</span>
+          </div>
+          <div class="stat-chip" style="color: #b45309; background: #fffbeb; border-color: #fde68a;">
+            🏆 Seri: <span id="stat-streak">0</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="primary-btn" id="retry-wrong-btn" style="display: none; max-width: 280px;">
+            🔄 Yanlışları Tekrar Çöz
+          </button>
+          <button class="secondary-btn" id="restart-btn">
+            🔁 Yeniden Başlat
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- KURAL KARTI MODALI -->
+  <div class="modal-backdrop" id="rules-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-size: 1.25rem; font-weight: 900;">🦉 Hızlı Kural Hatırlatıcı</h3>
+        <button class="icon-btn" id="close-rules-btn">✖ Kapat</button>
+      </div>
+
+      <div class="rule-item" style="background: #eef2ff; border-color: #c7d2fe; color: #312e81;">
+        <h4>(:) İki Nokta</h4>
+        <ul>
+          <li>Kendisinden sonra <strong>örnek verilecek</strong> cümlenin sonuna konur.</li>
+          <li>Kendisinden sonra <strong>açıklama yapılacak</strong> cümlenin sonuna konur.</li>
+          <li>Karşılıklı konuşmalarda konuşma çizgisinden önce konur.</li>
+        </ul>
+      </div>
+
+      <div class="rule-item" style="background: #ecfdf5; border-color: #a7f3d0; color: #064e3b;">
+        <h4>(,) Virgül</h4>
+        <ul>
+          <li>Birbiri ardınca sıralanan <strong>eş görevli</strong> kelime ve kelime gruplarını ayırır.</li>
+          <li>İçinde başka virgül bulunmayan <strong>sıralı cümleleri</strong> ayırır.</li>
+          <li>Yüklemden uzak düşmüş <strong>özneyi</strong> belirtmek veya <strong>anlam karışıklığını</strong> önlemek için konur.</li>
+          <li>Ara sözleri, onay/ret sözcüklerini ve tırnak içinde olmayan alıntı cümlelerini ayırır.</li>
+        </ul>
+      </div>
+
+      <div class="rule-item" style="background: #fffbeb; border-color: #fde68a; color: #78350f;">
+        <h4>(;) Noktalı Virgül</h4>
+        <ul>
+          <li>Cümle içinde <strong>virgüllerle ayrılmış tür veya takımları</strong> birbirinden ayırır.</li>
+          <li>Ögeleri arasında virgül bulunan <strong>sıralı cümleleri</strong> birbirinden ayırır.</li>
+          <li>İkiden fazla eş değer öge arasında virgül bulunan cümlelerde <strong>özneden sonra</strong> konur.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. SORU BANKASI (20 SORU)
+    // =========================================================
+    const ALL_QUESTIONS = [
+      // --- BÖLÜM 1 (1-10): UYGUN İŞARETİ BULMA ---
+      {
+        id: 1, part: 1,
+        topic: "1. Bölüm • Noktalı Virgül (;)",
+        prompt: "Parantezle belirtilen yere hangi noktalama işareti gelmelidir?",
+        sentence: "Pazardan elma, armut, muz( ) ıspanak, pırasa ve marul aldık.",
+        options: ["Virgül (,)", "Noktalı virgül (;)", "İki nokta (:)", "Nokta (.)"],
+        correctIndex: 1,
+        successMsg: "Harikasın! Meyve takımı ile sebze takımını birbirinden ayırdın.",
+        explanation: "Bu değil! Doğru cevap <strong>noktalı virgül (;)</strong> olmalı. Çünkü cümle içinde virgüllerle ayrılmış farklı tür ve takımları birbirinden ayırmak için noktalı virgül kullanılır."
+      },
+      {
+        id: 2, part: 1,
+        topic: "1. Bölüm • İki Nokta (:)",
+        prompt: "Boş bırakılan yere hangi noktalama işareti getirilmelidir?",
+        sentence: "Atalarımız boşuna dememiş( ) İşleyen demir ışıldar.",
+        options: ["Noktalı virgül (;)", "Virgül (,)", "İki nokta (:)", "Üç nokta (...)"],
+        correctIndex: 2,
+        successMsg: "Tebrikler! Açıklama ve alıntı cümlesinden önce iki nokta gelir.",
+        explanation: "Bu değil! Doğru cevap <strong>iki nokta (:)</strong> olmalı. Çünkü kendisinden sonra açıklama yapılacak veya bir söz aktarılacak cümlenin sonuna iki nokta konur."
+      },
+      {
+        id: 3, part: 1,
+        topic: "1. Bölüm • Noktalı Virgül (;)",
+        prompt: "Sıralı cümlelerin ayrımına dikkat ederek uygun işareti seç:",
+        sentence: "At ölür, meydan kalır( ) yiğit ölür, şan kalır.",
+        options: ["Virgül (,)", "İki nokta (:)", "Noktalı virgül (;)", "Ünlem (!)"],
+        correctIndex: 2,
+        successMsg: "Süpersin! İçinde virgül olan sıralı cümleleri ustaca ayırdın.",
+        explanation: "Bu değil! Doğru cevap <strong>noktalı virgül (;)</strong> olmalı. İki cümlenin kendi içinde zaten virgül olduğu için bu sıralı cümleleri noktalı virgül ayırır."
+      },
+      {
+        id: 4, part: 1,
+        topic: "1. Bölüm • Virgül (,)",
+        prompt: "Anlam karışıklığını önlemek için boşluğa ne gelmelidir?",
+        sentence: "İhtiyar( ) adama yolun nerede olduğunu sordu.",
+        options: ["Noktalı virgül (;)", "İki nokta (:)", "Virgül (,)", "Soru işareti (?)"],
+        correctIndex: 2,
+        successMsg: "Çok dikkatlisin! Virgül koyarak anlam karışıklığını önledin.",
+        explanation: "Bu değil! Doğru cevap <strong>virgül (,)</strong> olmalı. Virgül konmazsa 'ihtiyar adam' sıfat tamlaması gibi anlaşılır; oysa soruyu soran kişi ihtiyardır."
+      },
+      {
+        id: 5, part: 1,
+        topic: "1. Bölüm • Noktalı Virgül (;)",
+        prompt: "Özneyi eş görevli diğer isimlerden ayırmak için hangi işaret konmalıdır?",
+        sentence: "Elif( ) Zeynep, Kerem ve Mert'ten daha hızlı okuyor.",
+        options: ["Virgül (,)", "Noktalı virgül (;)", "İki nokta (:)", "Kısa çizgi (-)"],
+        correctIndex: 1,
+        successMsg: "Mükemmel! Elif'in diğer kişilerle aynı grupta olmadığını gösterdin.",
+        explanation: "Bu değil! Doğru cevap <strong>noktalı virgül (;)</strong> olmalı. Eş değer ögeler arasında virgül bulunduğu için özneyi (Elif) belirtmek adına özneden sonra noktalı virgül konur."
+      },
+      {
+        id: 6, part: 1,
+        topic: "1. Bölüm • İki Nokta (:)",
+        prompt: "Örneklerin sıralanacağı bu cümlede boşluğa ne gelmelidir?",
+        sentence: "Kütüphanede birçok kitap türü var( ) roman, hikâye, deneme ve şiir.",
+        options: ["Noktalı virgül (;)", "Virgül (,)", "İki nokta (:)", "Nokta (.)"],
+        correctIndex: 2,
+        successMsg: "Bravo! Örnek sıralamadan önce iki nokta kullanmayı çok iyi biliyorsun.",
+        explanation: "Bu değil! Doğru cevap <strong>iki nokta (:)</strong> olmalı. Kendisinden sonra örnekler sıralanacağı için iki nokta konur."
+      },
+      {
+        id: 7, part: 1,
+        topic: "1. Bölüm • Virgül (,)",
+        prompt: "Bu sıralı cümlede boşluğa hangi işaret gelmelidir?",
+        sentence: "Sabah erkenden uyandı( ) yüzünü yıkayıp kahvaltısını hazırladı.",
+        options: ["Noktalı virgül (;)", "Virgül (,)", "İki nokta (:)", "Üç nokta (...)"],
+        correctIndex: 1,
+        successMsg: "Harika! Cümle içinde başka virgül olmadığı için virgül yeterli.",
+        explanation: "Bu değil! Doğru cevap <strong>virgül (,)</strong> olmalı. Cümlelerin kendi içinde başka virgül bulunmadığı için sıralı cümleleri ayırmakta virgül kullanılır."
+      },
+      {
+        id: 8, part: 1,
+        topic: "1. Bölüm • Virgül (,)",
+        prompt: "Ara sözü ayırmak için parantezli yere hangi işaret gelmelidir?",
+        sentence: "Memleketimi, doğup büyüdüğüm o güzel köyü( ) hiç unutmadım.",
+        options: ["İki nokta (:)", "Noktalı virgül (;)", "Virgül (,)", "Nokta (.)"],
+        correctIndex: 2,
+        successMsg: "Tebrikler! Ara sözün başına ve sonuna virgül konur.",
+        explanation: "Bu değil! Doğru cevap <strong>virgül (,)</strong> olmalı. 'Doğup büyüdüğüm o güzel köyü' bir ara sözdür; ara sözlerin başında da sonunda da virgül kullanılır."
+      },
+      {
+        id: 9, part: 1,
+        topic: "1. Bölüm • Noktalı Virgül (;)",
+        prompt: "Anlamca birbirine bağlı iki yargıyı ayırmak için ne kullanılmalıdır?",
+        sentence: "Sevinçten, heyecandan içim içime sığmıyor( ) bağırmak, kahkahalar atmak istiyorum.",
+        options: ["Virgül (,)", "İki nokta (:)", "Noktalı virgül (;)", "Ünlem (!)"],
+        correctIndex: 2,
+        successMsg: "Tam isabet! Her iki cümlede de virgüller olduğu için araya noktalı virgül girdi.",
+        explanation: "Bu değil! Doğru cevap <strong>noktalı virgül (;)</strong> olmalı. Ögeleri arasında virgül bulunan sıralı cümleler noktalı virgülle ayrılır."
+      },
+      {
+        id: 10, part: 1,
+        topic: "1. Bölüm • İki Nokta (:)",
+        prompt: "Karşılıklı konuşma içeren bu metinde boşluğa ne gelmelidir?",
+        sentence: "Karagöz( ) — Hoş geldin Hacivat'ım, nereden böyle?",
+        options: ["Virgül (,)", "Noktalı virgül (;)", "İki nokta (:)", "Kısa çizgi (-)"],
+        correctIndex: 2,
+        successMsg: "Muhteşem! Konuşma çizgisinden önce iki nokta gelir.",
+        explanation: "Bu değil! Doğru cevap <strong>iki nokta (:)</strong> olmalı. Edebi eserlerde konuşma bölümünden önceki ifadenin sonuna iki nokta konur."
+      },
+
+      // --- BÖLÜM 2 (11-20): İŞARETİN GÖREVİNİ BULMA ---
+      {
+        id: 11, part: 2,
+        topic: "2. Bölüm • Virgülün Görevi (,)",
+        prompt: "Sarı kutuyla vurgulanan <strong>virgülün (,)</strong> görevi hangisidir?",
+        sentence: "Kırtasiyeden defter[[,]] kalem ve silgi alıp hızlıca eve döndü.",
+        options: [
+          "Eş görevli kelime ve kelime gruplarını ayırmak",
+          "Sıralı cümleleri birbirinden ayırmak",
+          "Cümle içindeki ara sözü belirtmek",
+          "Anlam karışıklığını önlemek"
+        ],
+        correctIndex: 0,
+        successMsg: "Doğru! 'Defter, kalem ve silgi' aynı görevdeki kelimelerdir.",
+        explanation: "Bu değil! Doğru cevap <strong>A (Eş görevli kelime ve kelime gruplarını ayırmak)</strong> olmalı. 'Defter' ve 'kalem' cümlede aynı görevde sıralanmıştır."
+      },
+      {
+        id: 12, part: 2,
+        topic: "2. Bölüm • Virgülün Görevi (,)",
+        prompt: "Vurgulanan <strong>virgülün (,)</strong> kullanım görevi nedir?",
+        sentence: "Hava birdenbire karardı[[,]] sokak lambaları birer birer yandı.",
+        options: [
+          "Hitap için kullanılan kelimeden sonra konmak",
+          "Birbiri ardınca sıralanan sıralı cümleleri ayırmak",
+          "Yüklemden uzak düşmüş özneyi belirtmek",
+          "Tırnak içinde olmayan alıntı cümlesini göstermek"
+        ],
+        correctIndex: 1,
+        successMsg: "Harikasın! İki ayrı cümle virgülle birbirine bağlanmış.",
+        explanation: "Bu değil! Doğru cevap <strong>B (Birbiri ardınca sıralanan sıralı cümleleri ayırmak)</strong> olmalı. İki ayrı yargı virgülle sıralanmıştır."
+      },
+      {
+        id: 13, part: 2,
+        topic: "2. Bölüm • Virgülün Görevi (,)",
+        prompt: "Vurgulanan <strong>virgül (,)</strong> hangi amaçla kullanılmıştır?",
+        sentence: "Yaşlı marangoz[[,]] yıllardır biriktirdiği ahşap oymaları büyük bir özenle sergiye hazırladı.",
+        options: [
+          "Uzun cümlelerde yüklemden uzak düşmüş özneyi belirtmek",
+          "Sıralı cümleleri birbirinden ayırmak",
+          "Ara cümleyi ana cümleden ayırmak",
+          "Onay veya ret bildiren sözcükten sonra konmak"
+        ],
+        correctIndex: 0,
+        successMsg: "Süpersin! Özneyi uzun cümlede hemen fark ettin.",
+        explanation: "Bu değil! Doğru cevap <strong>A (Uzun cümlelerde yüklemden uzak düşmüş özneyi belirtmek)</strong> olmalı. 'Yaşlı marangoz' öznesi 'hazırladı' yükleminden uzak düşmüştür."
+      },
+      {
+        id: 14, part: 2,
+        topic: "2. Bölüm • Virgülün Görevi (,)",
+        prompt: "Vurgulanan <strong>virgülün (,)</strong> görevi aşağıdakilerden hangisidir?",
+        sentence: "Yarın sabah erkenden yola çıkacağız[[,]] dedi.",
+        options: [
+          "Eş görevli sözcükleri sıralamak",
+          "Tırnak içinde olmayan alıntı cümlesinden sonra konmak",
+          "Seslenme ve hitap ifadelerini ayırmak",
+          "Anlam karışıklığını gidermek"
+        ],
+        correctIndex: 1,
+        successMsg: "Çok iyi! Tırnak işareti yoksa alıntının sonuna virgül gelir.",
+        explanation: "Bu değil! Doğru cevap <strong>B (Tırnak içinde olmayan alıntı cümlesinden sonra konmak)</strong> olmalı. Başkasının sözü tırnak içine alınmadan aktarılmıştır."
+      },
+      {
+        id: 15, part: 2,
+        topic: "2. Bölüm • Virgülün Görevi (,)",
+        prompt: "Vurgulanan <strong>virgülün (,)</strong> görevi nedir?",
+        sentence: "Evet[[,]] bu projeyi takım arkadaşlarımla birlikte hazırladım.",
+        options: [
+          "Ara sözü ayırmak",
+          "Yüklemden uzak düşen özneyi belirtmek",
+          "Ret, kabul ve teşvik bildiren sözcükten sonra konmak",
+          "Eş görevli isimleri birbirinden ayırmak"
+        ],
+        correctIndex: 2,
+        successMsg: "Mükemmel! 'Evet, hayır, peki' gibi sözcüklerden sonra virgül konur.",
+        explanation: "Bu değil! Doğru cevap <strong>C (Ret, kabul ve teşvik bildiren sözcükten sonra konmak)</strong> olmalı. 'Evet' kabul bildiren bir sözcüktür."
+      },
+      {
+        id: 16, part: 2,
+        topic: "2. Bölüm • Noktalı Virgülün Görevi (;)",
+        prompt: "Vurgulanan <strong>noktalı virgülün (;)</strong> görevi hangisidir?",
+        sentence: "Birinci rafa roman, hikâye[[;]] ikinci rafa ise tarih, coğrafya kitaplarını dizdik.",
+        options: [
+          "Virgüllerle ayrılmış tür veya takımları birbirinden ayırmak",
+          "Eş değer ögeli cümlede özneyi ayırmak",
+          "Kendisinden sonra örnek verilecek cümleyi belirtmek",
+          "Alıntı cümlenin bittiğini göstermek"
+        ],
+        correctIndex: 0,
+        successMsg: "Tebrikler! Edebiyat türleri ile bilim türlerini ayırmışlar.",
+        explanation: "Bu değil! Doğru cevap <strong>A (Virgüllerle ayrılmış tür veya takımları birbirinden ayırmak)</strong> olmalı. 'Roman, hikâye' takımı ile 'tarih, coğrafya' takımı ayrılmıştır."
+      },
+      {
+        id: 17, part: 2,
+        topic: "2. Bölüm • Noktalı Virgülün Görevi (;)",
+        prompt: "Vurgulanan <strong>noktalı virgül (;)</strong> hangi görevde kullanılmıştır?",
+        sentence: "Köyün havası temiz, suyu serindi[[;]] insanları da bir o kadar güler yüzlü, misafirperverdi.",
+        options: [
+          "Eş görevli kelimeleri sıralamak",
+          "Ögeleri arasında virgül bulunan sıralı cümleleri ayırmak",
+          "Açıklama yapılacak cümlenin sonuna konmak",
+          "Anlam karışıklığını önlemek için özneyi ayırmak"
+        ],
+        correctIndex: 1,
+        successMsg: "Harikasın! İki cümlenin içinde de virgül olduğu için araya noktalı virgül gelmiş.",
+        explanation: "Bu değil! Doğru cevap <strong>B (Ögeleri arasında virgül bulunan sıralı cümleleri ayırmak)</strong> olmalı. Her iki cümle de kendi içinde virgül barındırmaktadır."
+      },
+      {
+        id: 18, part: 2,
+        topic: "2. Bölüm • Noktalı Virgülün Görevi (;)",
+        prompt: "Vurgulanan <strong>noktalı virgülün (;)</strong> kullanım amacı nedir?",
+        sentence: "Yeni şiirimiz[[;]] sade, anlaşılır ve içten bir anlatımla okurun karşısına çıkıyor.",
+        options: [
+          "Sıralı cümleleri birbirinden ayırmak",
+          "Tür ve takımları birbirinden ayırmak",
+          "Eş değer ögeler arasında virgül bulunan cümlede özneden sonra konmak",
+          "Örneklerden önce açıklama yapılacağını göstermek"
+        ],
+        correctIndex: 2,
+        successMsg: "Muhteşem! 'Yeni şiirimiz' öznesinin diğer sıfatlara karışmasını engelledin.",
+        explanation: "Bu değil! Doğru cevap <strong>C (Eş değer ögeler arasında virgül bulunan cümlede özneden sonra konmak)</strong> olmalı. Özneyi vurgulamak için noktalı virgül konmuştur."
+      },
+      {
+        id: 19, part: 2,
+        topic: "2. Bölüm • İki Noktanın Görevi (:)",
+        prompt: "Vurgulanan <strong>iki noktanın (:)</strong> görevi hangisidir?",
+        sentence: "Millî Edebiyat'ın tanınmış yazarlarından bazıları şunlardır[[:]] Ömer Seyfettin, Yakup Kadri, Halide Edip...",
+        options: [
+          "Karşılıklı konuşmaları belirtmek",
+          "Kendisinden sonra örnek verilecek cümlenin sonuna konmak",
+          "Genel ağ adreslerinde kullanılmak",
+          "Matematikte bölme işareti olarak kullanılmak"
+        ],
+        correctIndex: 1,
+        successMsg: "Tam isabet! Yazar isimleri sıralanarak örnek verilmiş.",
+        explanation: "Bu değil! Doğru cevap <strong>B (Kendisinden sonra örnek verilecek cümlenin sonuna konmak)</strong> olmalı. Cümleden sonra yazarlara örnekler sıralanmıştır."
+      },
+      {
+        id: 20, part: 2,
+        topic: "2. Bölüm • İki Noktanın Görevi (:)",
+        prompt: "Vurgulanan <strong>iki noktanın (:)</strong> görevi nedir?",
+        sentence: "Kendimi bildim bileli tek bir şeye inanırım[[:]] İnsan emek verirse mutlaka başarır.",
+        options: [
+          "Kendisinden sonra açıklama yapılacak cümlenin sonuna konmak",
+          "Alıntı cümlesinin bittiğini göstermek",
+          "Konuşma çizgisinden önce kullanılmak",
+          "Eş görevli sözcükleri birbirinden ayırmak"
+        ],
+        correctIndex: 0,
+        successMsg: "Bravo! Neyin inanıldığı açıklanacağı için iki nokta kullanılmış.",
+        explanation: "Bu değil! Doğru cevap <strong>A (Kendisinden sonra açıklama yapılacak cümlenin sonuna konmak)</strong> olmalı. İnandığı şey iki noktadan sonra açıklanmıştır."
+      }
+    ];
+
+    const PRAISES = [
+      "Harikasın! Tam isabet! 🌟",
+      "Tebrikler, çok iyi gidiyorsun! 🎉",
+      "Bilge Baykuş seninle gurur duyuyor! 🦉",
+      "Müthiş bir dikkat! Doğru cevap! ✨",
+      "Süpersin, kuralı hemen yakaladın! 👏"
+    ];
+
+    // =========================================================
+    // 2. SVG BAYKUŞ OLUŞTURUCU
+    // =========================================================
+    function getOwlSVG(mood = "idle") {
+      let eyes = `
+        <circle cx="40" cy="48" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+        <circle cx="60" cy="48" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+        <circle cx="42" cy="48" r="4.5" fill="#1e293b"/>
+        <circle cx="58" cy="48" r="4.5" fill="#1e293b"/>
+        <circle cx="43.5" cy="46.5" r="1.5" fill="#ffffff"/>
+        <circle cx="59.5" cy="46.5" r="1.5" fill="#ffffff"/>
+      `;
+      let extra = "";
+      let animClass = "owl-idle";
+
+      if (mood === "happy") {
+        animClass = "owl-happy";
+        eyes = `
+          <circle cx="40" cy="48" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="60" cy="48" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+          <path d="M35 49 Q40 42 45 49" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M55 49 Q60 42 65 49" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+        `;
+        extra = `
+          <circle cx="30" cy="57" r="4" fill="#fda4af" opacity="0.75"/>
+          <circle cx="70" cy="57" r="4" fill="#fda4af" opacity="0.75"/>
+          <text x="8" y="25" font-size="16">✨</text>
+          <text x="80" y="25" font-size="16">⭐</text>
+        `;
+      } else if (mood === "sad") {
+        animClass = "owl-sad";
+        eyes = `
+          <circle cx="40" cy="48" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="60" cy="48" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="40" cy="50" r="4" fill="#1e293b"/>
+          <circle cx="60" cy="50" r="4" fill="#1e293b"/>
+          <path d="M32 38 L46 42" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M68 38 L54 42" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+        `;
+        extra = `<path d="M68 56 Q72 64 67 66 Q63 64 68 56" fill="#60a5fa"/>`;
+      }
+
+      return `
+        <svg id="owl-svg" class="${animClass}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="24,34 20,16 38,26" fill="#7c3aed" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="76,34 80,16 62,26" fill="#7c3aed" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+          <ellipse cx="50" cy="56" rx="30" ry="33" fill="#8b5cf6" stroke="#1e293b" stroke-width="2.5"/>
+          <ellipse cx="50" cy="68" rx="18" ry="18" fill="#ede9fe"/>
+          <path d="M43 66 Q46 69 49 66 M51 66 Q54 69 57 66 M47 73 Q50 76 53 73" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/>
+          <path d="M20 53 Q12 67 24 77" fill="#7c3aed" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M80 53 Q88 67 76 77" fill="#7c3aed" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+          ${eyes}
+          <polygon points="46,54 54,54 50,62" fill="#f59e0b" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M38 88 L35 94 M41 88 L41 94 M44 88 L47 94" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M56 88 L53 94 M59 88 L59 94 M62 88 L65 94" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+          ${extra}
+        </svg>
+      `;
+    }
+
+    // =========================================================
+    // 3. HAREKETLİ VE NEŞELİ ARKA PLAN MÜZİĞİ (WEB AUDIO API)
+    // =========================================================
+    let audioCtx = null;
+    let isMuted = false;
+    let bgmInterval = null;
+    let stepIndex = 0;
+
+    // 16 adımlı enerjik, eğlenceli oyun melodisi (C Majör ~165 BPM sekizlik ritim)
+    const melodyLoop = [
+      523.25, 659.25, 783.99, 659.25, // C5 E5 G5 E5
+      880.00, 783.99, 659.25, 0,      // A5 G5 E5 (es)
+      698.46, 880.00, 783.99, 659.25, // F5 A5 G5 E5
+      587.33, 659.25, 783.99, 1046.50 // D5 E5 G5 C6
+    ];
+
+    const bassLoop = [
+      130.81, 0, 196.00, 130.81, // C3, -, G3, C3
+      220.00, 0, 164.81, 220.00, // A3, -, E3, A3
+      174.61, 0, 130.81, 174.61, // F3, -, C3, F3
+      196.00, 0, 146.83, 196.00  // G3, -, D3, G3
+    ];
+
+    function initAudio() {
+      try {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) audioCtx = new AudioContext();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    function playTone(freq, type, peakGain, duration) {
+      if (!audioCtx || freq === 0) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0005, now + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function startBackgroundMusic() {
+      initAudio();
+      if (bgmInterval || isMuted || !audioCtx) return;
+
+      bgmInterval = setInterval(() => {
+        if (isMuted || !audioCtx || audioCtx.state !== "running") return;
+        const step = stepIndex % 16;
+        stepIndex++;
+
+        // Hareketli marimba melodisi
+        if (melodyLoop[step] > 0) {
+          playTone(melodyLoop[step], "triangle", 0.026, 0.16);
+        }
+        // Zıplayan bas ritmi
+        if (bassLoop[step] > 0) {
+          playTone(bassLoop[step], "triangle", 0.022, 0.15);
+        }
+      }, 185); // Hızlı ve neşeli tempo!
+    }
+
+    function playSFX(type) {
+      if (isMuted) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      if (type === "correct") {
+        [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + i * 0.06);
+          gain.gain.setValueAtTime(0.11, now + i * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.06);
+          osc.stop(now + i * 0.06 + 0.22);
+        });
+      } else if (type === "wrong") {
+        [240, 185].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.13);
+          gain.gain.setValueAtTime(0.11, now + i * 0.13);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.13 + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.13);
+          osc.stop(now + i * 0.13 + 0.24);
+        });
+      }
+    }
+
+    // =========================================================
+    // 4. KONFETİ EFEKTİ
+    // =========================================================
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#6366f1", "#ec4899", "#f59e0b", "#10b981", "#06b6d4"];
+      const pieces = Array.from({ length: 50 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 100,
+        size: 6 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: 3 + Math.random() * 4,
+        speedX: (Math.random() - 0.5) * 4,
+        rot: Math.random() * 360
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.rot += 5;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 90) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+
+    // =========================================================
+    // 5. OYUN MANTIĞI
+    // =========================================================
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let correctCount = 0;
+    let wrongQuestions = [];
+    let streak = 0;
+    let maxStreak = 0;
+
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    document.getElementById("start-owl-holder").innerHTML = getOwlSVG("idle");
+    document.getElementById("result-owl-holder").innerHTML = getOwlSVG("happy");
+
+    function showScreen(screenEl) {
+      [startScreen, quizScreen, resultScreen].forEach(s => s.classList.remove("active"));
+      screenEl.classList.add("active");
+    }
+
+    function startQuiz(questionSet) {
+      currentQuestions = [...questionSet];
+      currentIndex = 0;
+      correctCount = 0;
+      wrongQuestions = [];
+      streak = 0;
+      maxStreak = 0;
+      showScreen(quizScreen);
+      startBackgroundMusic();
+      renderQuestion();
+    }
+
+    function formatSentenceHTML(raw) {
+      return raw
+        .replace("( )", '<span class="blank-mark">( ? )</span>')
+        .replace(/\[\[(.*?)\]\]/g, '<span class="target-mark">$1</span>');
+    }
+
+    function renderQuestion() {
+      const q = currentQuestions[currentIndex];
+      const total = currentQuestions.length;
+
+      document.getElementById("progress-label").textContent = `Soru ${currentIndex + 1} / ${total}`;
+      document.getElementById("score-label").textContent = `Doğru: ${correctCount}`;
+      document.getElementById("progress-fill").style.width = `${(currentIndex / total) * 100}%`;
+
+      const streakBadge = document.getElementById("streak-badge");
+      if (streak >= 2) {
+        streakBadge.textContent = `🔥 ${streak}'li Seri`;
+        streakBadge.classList.add("visible");
+      } else {
+        streakBadge.classList.remove("visible");
+      }
+
+      document.getElementById("quiz-owl-holder").innerHTML = getOwlSVG("idle");
+      const bubble = document.getElementById("speech-bubble");
+      bubble.className = "speech-bubble";
+      document.getElementById("speech-title").textContent = "Bilge Baykuş:";
+      document.getElementById("speech-text").textContent =
+        q.part === 1
+          ? "Cümleyi oku, parantezin yerine hangi işaret gelmeli?"
+          : "Sarı kutudaki işaretin bu cümledeki görevini bul bakalım!";
+
+      const topicBadge = document.getElementById("question-topic");
+      topicBadge.textContent = q.topic;
+      topicBadge.className = q.part === 2 ? "question-tag part2" : "question-tag";
+
+      document.getElementById("question-prompt").innerHTML = q.prompt;
+      document.getElementById("question-sentence").innerHTML = formatSentenceHTML(q.sentence);
+
+      const optionsContainer = document.getElementById("options-container");
+      optionsContainer.className = q.part === 1 ? "options-grid part1-grid" : "options-grid part2-grid";
+      optionsContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.dataset.index = idx;
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span>${opt}</span>
+        `;
+        btn.addEventListener("click", () => handleAnswer(idx, btn));
+        optionsContainer.appendChild(btn);
+      });
+
+      document.getElementById("wait-hint").style.display = "block";
+      document.getElementById("next-btn").style.display = "none";
+    }
+
+    function handleAnswer(selectedIndex, clickedBtn) {
+      const q = currentQuestions[currentIndex];
+      const allBtns = document.querySelectorAll(".option-btn");
+      allBtns.forEach(b => (b.disabled = true));
+
+      const bubble = document.getElementById("speech-bubble");
+      const speechTitle = document.getElementById("speech-title");
+      const speechText = document.getElementById("speech-text");
+      const owlHolder = document.getElementById("quiz-owl-holder");
+
+      if (selectedIndex === q.correctIndex) {
+        clickedBtn.classList.add("correct");
+        correctCount++;
+        streak++;
+        if (streak > maxStreak) maxStreak = streak;
+
+        playSFX("correct");
+        owlHolder.innerHTML = getOwlSVG("happy");
+        bubble.className = "speech-bubble correct-bubble";
+        speechTitle.textContent = PRAISES[Math.floor(Math.random() * PRAISES.length)];
+        speechText.innerHTML = q.successMsg;
+
+        if (streak >= 3) launchConfetti();
+      } else {
+        clickedBtn.classList.add("wrong");
+        allBtns[q.correctIndex].classList.add("correct");
+        wrongQuestions.push(q);
+        streak = 0;
+
+        playSFX("wrong");
+        owlHolder.innerHTML = getOwlSVG("sad");
+        bubble.className = "speech-bubble wrong-bubble";
+        speechTitle.textContent = "Üzülme, birlikte öğrenelim!";
+        speechText.innerHTML = q.explanation;
+      }
+
+      document.getElementById("score-label").textContent = `Doğru: ${correctCount}`;
+      document.getElementById("progress-fill").style.width = `${((currentIndex + 1) / currentQuestions.length) * 100}%`;
+
+      const streakBadge = document.getElementById("streak-badge");
+      if (streak >= 2) {
+        streakBadge.textContent = `🔥 ${streak}'li Seri`;
+        streakBadge.classList.add("visible");
+      } else {
+        streakBadge.classList.remove("visible");
+      }
+
+      document.getElementById("wait-hint").style.display = "none";
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.style.display = "inline-flex";
+      nextBtn.textContent = currentIndex === currentQuestions.length - 1 ? "Sonucu Gör 🏁" : "Sonraki Soru ➜";
+    }
+
+    function showResult() {
+      showScreen(resultScreen);
+      const total = currentQuestions.length;
+      const wrongCount = total - correctCount;
+
+      document.getElementById("final-score").textContent = `${correctCount}/${total}`;
+      document.getElementById("stat-correct").textContent = correctCount;
+      document.getElementById("stat-wrong").textContent = wrongCount;
+      document.getElementById("stat-streak").textContent = maxStreak;
+
+      const ratio = correctCount / total;
+      const titleEl = document.getElementById("result-title");
+      const subEl = document.getElementById("result-subtitle");
+      const owlHolder = document.getElementById("result-owl-holder");
+
+      if (ratio === 1) {
+        titleEl.textContent = "Kusursuz! Tam Puan! 🏆";
+        subEl.textContent = "Hem işaretleri hem görevlerini mükemmel biliyorsun!";
+        owlHolder.innerHTML = getOwlSVG("happy");
+        launchConfetti();
+      } else if (ratio >= 0.75) {
+        titleEl.textContent = "Çok İyi İş Çıkardın! 🌟";
+        subEl.textContent = "Harika bir performans! Küçük pürüzleri de hemen kapatabilirsin.";
+        owlHolder.innerHTML = getOwlSVG("happy");
+        launchConfetti();
+      } else {
+        titleEl.textContent = "Güzel Bir Başlangıç! 💪";
+        subEl.textContent = "Yanlış yaptığın soruları tekrar çözerek kuralları pekiştirebilirsin.";
+        owlHolder.innerHTML = getOwlSVG("idle");
+      }
+
+      const retryWrongBtn = document.getElementById("retry-wrong-btn");
+      retryWrongBtn.style.display = wrongQuestions.length > 0 ? "inline-flex" : "none";
+    }
+
+    document.getElementById("start-btn").addEventListener("click", () => startQuiz(ALL_QUESTIONS));
+
+    document.getElementById("next-btn").addEventListener("click", () => {
+      currentIndex++;
+      if (currentIndex < currentQuestions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    document.getElementById("restart-btn").addEventListener("click", () => startQuiz(ALL_QUESTIONS));
+    document.getElementById("retry-wrong-btn").addEventListener("click", () => startQuiz(wrongQuestions));
+
+    const soundBtn = document.getElementById("sound-toggle");
+    soundBtn.addEventListener("click", () => {
+      isMuted = !isMuted;
+      if (isMuted) {
+        soundBtn.textContent = "🔇 Kapalı";
+        soundBtn.classList.add("muted");
+      } else {
+        soundBtn.textContent = "🔊 Açık";
+        soundBtn.classList.remove("muted");
+        startBackgroundMusic();
+      }
+    });
+
+    const rulesModal = document.getElementById("rules-modal");
+    document.getElementById("rules-btn").addEventListener("click", () => rulesModal.classList.add("open"));
+    document.getElementById("close-rules-btn").addEventListener("click", () => rulesModal.classList.remove("open"));
+    rulesModal.addEventListener("click", (e) => {
+      if (e.target === rulesModal) rulesModal.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
